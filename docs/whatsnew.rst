@@ -7,6 +7,12 @@ What's new
    :maxdepth: 0
    :titlesonly:
 
+v2612.1.0
+~~~~~~~~
+* Bumped version of freva-web to 2612.0.0
+
+
+
 v2612.0.0
 ~~~~~~~~
 * Bumped version of freva-web to 2611.1.2
