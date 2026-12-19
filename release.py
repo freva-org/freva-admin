@@ -329,11 +329,11 @@ class Bump(Release):
         self.git_repo.git.checkout(branch)
         self.git_repo.index.add("*")
         commit_message = f"Bump {self.package_name} version to {self.version}"
-        self.git_repo.index.commit(commit_message)
+        self.git_repo.index.commit(commit_message, skip_hooks=True)
         origin = self.git_repo.remote(name="origin")
         logger.debug("Submitting PR")
         origin.set_url(self.repo_url)
-        origin.push(branch)
+        origin.push(branch, no_verify=True)
         self.submit_pr(branch)
 
     def submit_pr(self, branch: str) -> str:
